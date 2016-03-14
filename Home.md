@@ -153,11 +153,13 @@ The appearance for a particular representation. You should only use the predefin
 - LoginAppearance;
 - CarouselAppearance;
 - IndexAppearance;
+- TreeAppearance;
 - HtmlAppearance;
 - GraphAppearance;
 - TextAppearance;
 - FormAppearance;
 - GeoAppearance;
+- GeoSelectAppearance;
 - ImageAppearance;
 - ChartAppearance.
 
