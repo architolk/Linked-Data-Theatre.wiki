@@ -1,4 +1,4 @@
-#![Linked Data Theatre](images/ldt-logo.png)
+#![Linked Data Theatre](wiki/ldt-logo.png)
 
 Welcome tot the wiki of the Linked Data Theatre (LDT). The Linked Data Theatre is a platform for the optimal presentation of LInked Data. It features:
 
@@ -54,7 +54,7 @@ Every stage has a backstage. The backstage is used to configure the LDT. It cont
 
 Using the theatre-metaphor, the concepts of site, stage and backstage can easily be explained:
 
-![Site, stage and backstage](images/stages.png)
+![Site, stage and backstage](wiki/stages.png)
 
 ## Linked Data Theatre configuration
 From the URL entered by the user, the Linked Data Theatre looks for a *representation* that is applicable for that particular URL. Three strategies are available:
@@ -63,7 +63,7 @@ From the URL entered by the user, the Linked Data Theatre looks for a *represent
 - A URI-pattern can be used ("use this representation for any URI that begins with `urn:uuid`. A URI-pattern is almost the same as a URL pattern, but can also be used for non-dereferenceable URI's;
 - A triple pattern ("use this representation for any subject that contains a triple `<SUBJECT> rdf:type skos:Concept"`). The triple pattern can be used to make a representation for a specific type of resource, without a dependency to the URI.
 
-![Configuration overview](images/configuration.png)
+![Configuration overview](wiki/configuration.png)
 
 The configuration for a particular representation should contain a SPARQL query to retrieve the data from a SPARQL endpoint. The configuration also includes a declaration of the *appearance* that should be used for the retrieved data. An appearance might for example be a tabular appearance, or a geographical appearance, or a form-style appearance. Tweaking the appearance can be performed by adding *fragment* definitions to the the configuration. The end result will be presented to the user, using content negotiation. 
 
@@ -76,48 +76,48 @@ The full range of appearances is described in the [appearances](Appearances.md) 
 ### Content appearance
 The default appearance for a `CONSTRUCT` query is the content appearance. The content appearance will show a two column table for every subject in the result set, a row per triple, first column containing the predicate, second column containing the object.
 
-![Content appearance](images/ContentAppearance.png)
+![Content appearance](wiki/ContentAppearance.png)
 
 ### Table appearance
 The default appearance for a `SELECT` query is the table appearance. The results of the select query are displayed in a paged table. Every variable is displayed as a column.
 
-![Table appearance](images/TableAppearance.png)
+![Table appearance](wiki/TableAppearance.png)
 
 ### Tree appearance
 A tree appearance can be used to create a tree of resources, using the link between resources (from a CONSTRUCT query), for example a taxonomy of concepts.
 
-![Tree appearance](images/TreeAppearance.png)
+![Tree appearance](wiki/TreeAppearance.png)
 
 ### Graph appearance
 The graph appearance creates a graphical representation of the linked data, using rectangles for items and arrows for the relations between  the items. Users can expand the graph by selecting an item. Depending on the SPARQL query for the representation, specific relations between resources are depicted.
 
-![Graph appearance](images/GraphAppearance.png)
+![Graph appearance](wiki/GraphAppearance.png)
 
 ### Geo appearance
 The geo appearance shows a map of the world, including points or polygons from the query result. Currently, both OpenStreetMap and the Dutch Topographic map are supported.
 
-![Geo appearance](images/GeoAppearance.png)
+![Geo appearance](wiki/GeoAppearance.png)
 
 ### Image appearance
 The image appearance is a specialisation of the geo appearance. Instead of a map background, you can select your own image. Polygons are plotted on this map using a simple X,Y coordinate system. These polygons can also be dragged to different locations on the image, which introduces the possibility to use the image appearance as a planboard. The new locations can also be uploaded to the triple stored. The image appearance also includes the posibility to export the map to a PDF file or PNG image.
 
-![Image appearance](images/ImageAppearance.png)
+![Image appearance](wiki/ImageAppearance.png)
 
 ### Form appearance
 The form appearance is used to give the user the opportunity to enter query parameters. Support is available for various data types, such as date pickers, text input, file upload and selecting a value from a list. A combination of a form appearance and some other appearance gives you the possibility to create dynamic result sets, where the user can enter there parameters. A typical use is the search form.
 
-![Form appearance](images/FormAppearance.png)
+![Form appearance](wiki/FormAppearance.png)
 
 ### Text appearance
 To display "regular" text documents, you can use the text appearance.
 
-![Text appearance](images/TextAppearance.png)
+![Text appearance](wiki/TextAppearance.png)
 
 ### Navbar and search appearance
 A navbar appearance creates a navigation bar with drop down menus.
 
-![Navbar appearance](images/NavbarAppearance.png)
+![Navbar appearance](wiki/NavbarAppearance.png)
 
 You can also include a search form in the navbar. The search query can be specified, as well as a specific search form for more advanced search queries.
 
-![Search appearance](images/SearchAppearance.png)
+![Search appearance](wiki/SearchAppearance.png)
