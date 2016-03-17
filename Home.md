@@ -26,7 +26,7 @@ Most of the images are included in [this slide deck](slides.pptx).
 
 The Linked Data Theatre (LDT) could be described as a data driven web application. A user enters a URL in his browser, and the LDT will return the corresponding Linked Data for that URL. The LDT uses a configuration to know which data should be returned to the user and in which format.
 
-![Overview](overview.png)
+![Overview](wiki/overview.png)
 
 The configuration of the LDT is also Linked Data, conform the [ELMO vocabulary](Vocabulary).
 
