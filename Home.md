@@ -1,228 +1,123 @@
-# Linked Data Theatre usage
-This documents gives a tutorial and a reference manual to the Linked Data Theatre vocabulary. All examples are also included in the /examples folder.
-## URI template and return formats
-The Linked Data Theatre uses a specific URL template to know which representation should be presented:
+#![Linked Data Theatre](images/ldt-logo.png)
 
-- `http://{Domain Name}/{Subdomain}/id/{ref}` redirects (303) to:
-- `http://{Domain Name}/{Subdomain}/doc/{ref}` represents a page for the subject resource `http://{Domain Name}/{Subdomain}/id/{ref}`.
-- `http://{Domain Name}/{Subdomain}/resource?subject={Resource}` represents a page for the subject resource `{Resource}`. This is the LDT way for dereferenceable URI's. All links will get this URL, except for links that can use the "short" version (the second bullit). This will be the case if the `{Domain Name}` is the same as the domain name of the LDT server itself.
-- `http://{Domain Name}/{Subdomain}/query/{query}` represents any query page (you should create a represention configuration for these pages).
-- `http://{Domain Name}/{Subdomain}/container/{ref}` represents a container.
+Welcome tot the wiki of the Linked Data Theatre (LDT). The Linked Data Theatre is a platform for the optimal presentation of LInked Data. It features:
 
-The `{Subdomain}` part is optional and can be ommited.
+- Responsive UI based on Bootstrap;
+- Zero-coding: the configuration consists for 100% out of RDF triples;
+- Multi-channel: PC, tablet and smartphone support;
+- RESTful API's: support for the creation of RESTful webservices;
+- Multi-format: html, json-ld, xml, turtle, spreadsheet, pdf, svg, png and graphml support;
+- Support for geographical and diagram representations;
+- Capable of accessing multiple SPARQL endpoints;
+- Support for secure access via https and authentication using standard authentication protocols;
+- Open source available on Github, GNU License.
 
-There are three ways to control the return format:
+This wiki contains all the information you need to use the Linked Data Theatre:
 
-- Using a http-accept header;
-- Using a known extension, for example: `http://{Domain Name}/{Subdomain}/resource.ttl?subject={Resource}`. This will return a turtle file.
-- Using the format parameter, for example: `http://{Domain Name}/{Subdomain}/resource?subject={Resource}&format=ttl`
+- What is the Linked Data Theatre? (this page);
+- How can I use the Linked Data Theatre?
+- How can I configure the Linked Data Theatre?
+- How can I install the Linked Data Theatre?
+- How can I build the Linked Data Theatre myself?
 
-These formats are accepted by the Linked Data Theatre:
+Most of the images are included in [this slide deck](slides.pptx).
 
-| Ext | Accept-header                                                               | Format                        |
-|---------|-------------------------------------------------------------------------|-------------------------------|
-|         | text/html                                                               | (Default) HTML representation |
-| xml     | application/rdf+xml                                                     | RDF in XML format             |
-| txt     | text/plain                                                              | Plain text                    |
-| ttl     | text/turtle                                                             | RDF in turtle format          |
-| json    | application/json                                                        | RDF in json-ld format         |
-| xlsx    | application/vnd.openxmlformats-officedocument.spreadsheetml.sheet       | Microsoft Excel format        |
-| docx    | application/vnd.openxmlformats-officedocument.wordprocessingml.document | Microsoft Word format         |
-| xmi     | application/vnd.xmi+xml                                                 | XMI format                    |
-| graphml |                                                                         | Graphml                       |
-| yed     |                                                                         | Format of the yEd editor      |
-| query   |                                                                         | (Debugging) shows the query   |
+## Introduction to the Linked Data Theatre
 
-## Examples to start with
-All examples use the following prefixes:
+The Linked Data Theatre (LDT) could be described as a data driven web application. A user enters a URL in his browser, and the LDT will return the corresponding Linked Data for that URL. The LDT uses a configuration to know which data should be returned to the user and in which format.
 
-	PREFIX elmo: <http://bp4mc2.org/elmo/def#>
-	PREFIX html: <http://www.w3.org/1999/xhtml/vocab#>
-	PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> 
+![Overview](images/overview.png)
 
-### Hello world example
-Your first LDT example might look like this:
+The configuration of the LDT is also Linked Data, conform the [ELMO vocabulary](Vocabulary).
 
-	<helloWorld> a elmo:Representation;
-		elmo:url-pattern "/query/helloWorld$";
-		elmo:appearance elmo:HtmlAppearance;
-		elmo:data [
-			rdfs:label "Hello World";
-			elmo:html '''
-				<h3>Hello World!</h3>
-				<p>This is the first of the Linked Data Theatre examples.</p>
-			''';
-		]
-	.
+A URL from the user could be an identification of a resource, using a 303 of # URI. It can also be the endpoint of a REST webservice, for example:
 
-Let's look at this example:
+- http://demo.bp4mc2.org/id/person/Joe => http://demo.bp4mc2.org/doc/person/Joe
+- http://demo.bp4mc2.org/def/exampleOntology#Person
+- http://demo.bp4mc2.org/query/allPersonsWithName?name=Joe
+- http://demo.bp4mc2.org/resource?subject=urn:uuid:123456345933845
 
-- The first line states that `<helloWorld>` is a Representation.
-- The next line states that this representation should be used whenever the URL conforms to the regex pattern `/query/helloWorld$`.
-- The third line states that this represenation should appear as an html-appearance. This means that the data is interpreted as plain html.
-- The last lines state that this representation contains some (static) data: the html that should be presented to the user.
+This last example shows how the LDT can be used to handle non-dereferenceable URI's.
 
-### First SPARQL example
-The hello-world example didn't actually uses a triple store to fetch any data. The next example will fetch all graphs from the triple store.
+The LDT uses content negotiation to format the reponse to the user, for example:
 
-	<showGraphs> a elmo:Representation;
-		elmo:url-pattern "/query/showGraphs$";
-		elmo:query '''
-			SELECT DISTINCT ?graph count(?x) as ?tripleCount
-			WHERE {
-				GRAPH ?graph {
-					?x?y?z
-				}
-			}
-		''';
-	.
+- Html webpage format for human users using a browser;
+- JSON-LD format for App builders as part of a RESTful webservice API;
+- XML format for integration with XML-style applications;
+- Turtle format for human Linked Data experts;
+- Excel format for human users that need to export some data to an offline format.
 
-Instead of the `elmo:data` triple, an `elmo:query` triple is included. This query contains the sparql query that is executed against the triple store. You might notice that this example doesn't contain an `elmo:appearance`. The LDT will use the default appearance for a SELECT query: elmo:TableAppearance.
+## Using the Linked Data Theatre
+An important aspect of the Linked Data Theatre is the notion of sites and stages. A LDT typically "listens" to one or more domainnames, like `http://demo.bp4mc2.org`. This is called a "site". At such a site at least one "stage" exists. The main stage at this site corresponds to the URL `http://{domain name}`. Extra stages can be created with the path after the domain name, for example: `http://demo.bp4mc2.org/second-stage`. 
 
-### Changing the header of a table
-The Linked Data Theatre uses the names of the variables to display the table headers. You might change this, or even include multiple languages.
+Every stage has a backstage. The backstage is used to configure the LDT. It contains a simple editor to write and store the configuration for the LDT that should be used on the stage. The use of the backstage is optional: you could also import the Linked Data configuration from your favorite RDF editor.
 
-	<showGraphs2> a elmo:Representation;
-		elmo:url-pattern "/query/showGraphs2$";
-		elmo:fragment [
-			elmo:applies-to "graph";
-			rdfs:label "RDF Graaf"@nl;
-			rdfs:label "RDF Graph"@en
-		];
-		elmo:fragment [
-			elmo:applies-to "tripleCount";
-			rdfs:label "Aantal triples"@nl;
-			rdfs:label "Triple count"@en
-		];
-		elmo:query '''
-			SELECT DISTINCT ?graph count(?x) as ?tripleCount
-			WHERE {
-				GRAPH ?graph {
-					?x?y?z
-				}
-			}
-		''';
-	.
+Using the theatre-metaphor, the concepts of site, stage and backstage can easily be explained:
 
-You'll notice the inclusion of two elmo:fragment statements. These statements are pretty self-explaining: the first line states to which variable the fragment should apply, the next two lines state the label for the header, in English and in Dutch.
+![Site, stage and backstage](images/stages.png)
 
-### Using a different SPARQL endpoint
-The Linked Data Theatre is capable of accessing any available SPARQL endpoint (if the server has the appropriate connection). The remaining of our examples will use the data of the DBPedia endpoint.
+## Linked Data Theatre configuration
+From the URL entered by the user, the Linked Data Theatre looks for a *representation* that is applicable for that particular URL. Three strategies are available:
 
-	<dbpedia> a elmo:Representation;
-		elmo:url-pattern "/query/dbpedia$";
-		elmo:endpoint <http://dbpedia.org/sparql>;
-		elmo:query '''
-			SELECT DISTINCT ?type
-			WHERE {
-				?s rdf:type ?type.
-			}
-			LIMIT 100
-		''';
-	.
-The `elmo:endpoint` statement is used to indicate the remote SPARQL endpoint.
+- A URL-pattern can be used ("use this representation for any URL that contains the phrase `id/person/`, or "use this representation for any URL that begins with `/query/allPersonsWithName`);
+- A URI-pattern can be used ("use this representation for any URI that begins with `urn:uuid`. A URI-pattern is almost the same as a URL pattern, but can also be used for non-dereferenceable URI's;
+- A triple pattern ("use this representation for any subject that contains a triple `<SUBJECT> rdf:type skos:Concept"`). The triple pattern can be used to make a representation for a specific type of resource, without a dependency to the URI.
 
-### Representing data of one resource
-It is quite common to only show data of one resource. You can use a CONSTRUCT query for such situations. You can also use special URI-parameters to include in you statement. `@SUBJECT@` will always contain the URI of the subject resource, and `@LANGUAGE@` the current language of the user (as configured in the user's browser). Other parameters are accessible by simple using the pattern `@<parameter name in capitals>@`. The following example returns all available triples about the city of Amersfoort in DBPedia.
+![Configuration overview](images/configuration.png)
 
-	<amersfoort> a elmo:Representation;
-		elmo:url-pattern "/query/amersfoort";
-		elmo:endpoint <http://dbpedia.org/sparql>;
-		elmo:query '''
-			CONSTRUCT {
-				<http://dbpedia.org/resource/Amersfoort> ?p ?o
-			}
-			WHERE {
-				<http://dbpedia.org/resource/Amersfoort> ?p ?o
-			}
-		'''
-	.
+The configuration for a particular representation should contain a SPARQL query to retrieve the data from a SPARQL endpoint. The configuration also includes a declaration of the *appearance* that should be used for the retrieved data. An appearance might for example be a tabular appearance, or a geographical appearance, or a form-style appearance. Tweaking the appearance can be performed by adding *fragment* definitions to the the configuration. The end result will be presented to the user, using content negotiation. 
 
-## Linked Data Theatre vocabulary
-### Classes
-#### Appearance
-The appearance for a particular representation. You should only use the predefined appearances of the Linked Data Theatre:
+## Examples of appearances
 
-- TableAppearance;
-- ShortTableAppearance;
-- ContentAppearance;
-- HeaderAppearance;
-- NavbarAppearance;
-- NavbarSearchAppearance;
-- HiddenAppearance;
-- LoginAppearance;
-- CarouselAppearance;
-- IndexAppearance;
-- TreeAppearance;
-- HtmlAppearance;
-- GraphAppearance;
-- TextAppearance;
-- FormAppearance;
-- GeoAppearance;
-- GeoSelectAppearance;
-- ImageAppearance;
-- ChartAppearance.
+The Linked Data Theatre is capable of showing a wide variety of appearances for a particular Linked Data set. Some appearances are restricted tot `CONSTRUCT` style queries, other can also be used with `SELECT` style queries. Below are some typical examples.
 
-#### Constraint
-A constraint places on a fragment.
+The full range of appearances is described in the [appearances](Appearances.md) topic.
 
-#### Container
-A regular container. Updates to this container will be places in the graph with the same URI as the container.
+### Content appearance
+The default appearance for a `CONSTRUCT` query is the content appearance. The content appearance will show a two column table for every subject in the result set, a row per triple, first column containing the predicate, second column containing the object.
 
-#### VersionContainer
-A versioned container. Updates to this container will be places in the graph with the URI of the container, concatenated with a hash ('#') and a timestamp. Updates will also be placed in the graph with the same URI as the container, including a dcterms:hasVersion statement.
+![Content appearance](images/ContentAppearance.png)
 
-#### Form
-A form to be used when a mandatory URL parameter is not set.
+### Table appearance
+The default appearance for a `SELECT` query is the table appearance. The results of the select query are displayed in a paged table. Every variable is displayed as a column.
 
-#### Fragment
-A part of a representation that defines how a fragment of a representation is presented.
+![Table appearance](images/TableAppearance.png)
 
-#### Layer
-The layer at which a representation is located. Three layers are defined:
+### Tree appearance
+A tree appearance can be used to create a tree of resources, using the link between resources (from a CONSTRUCT query), for example a taxonomy of concepts.
 
-- BottomLayer;
-- DefaultLayer;
-- TopLayer.
+![Tree appearance](images/TreeAppearance.png)
 
-If no specific layer is defined, the DefaulLayer is used. Only representations located at the highest avaiable layer will be used.
+### Graph appearance
+The graph appearance creates a graphical representation of the linked data, using rectangles for items and arrows for the relations between  the items. Users can expand the graph by selecting an item. Depending on the SPARQL query for the representation, specific relations between resources are depicted.
 
-#### Representation
-The representation of some data
+![Graph appearance](images/GraphAppearance.png)
 
-#### Style
-The style of a fragment.
+### Geo appearance
+The geo appearance shows a map of the world, including points or polygons from the query result. Currently, both OpenStreetMap and the Dutch Topographic map are supported.
 
-#### Translator
-The translator used to translate non-RDF data into RDF data. Three translators are defined at this moment (these correspond with the filenames in the /translators folder).
+![Geo appearance](images/GeoAppearance.png)
 
-- GenericExcelTranslator;
-- SimpleExcelTranslator;
-- SimpleTranslator;
-- XMI21Translator.
+### Image appearance
+The image appearance is a specialisation of the geo appearance. Instead of a map background, you can select your own image. Polygons are plotted on this map using a simple X,Y coordinate system. These polygons can also be dragged to different locations on the image, which introduces the possibility to use the image appearance as a planboard. The new locations can also be uploaded to the triple stored. The image appearance also includes the posibility to export the map to a PDF file or PNG image.
 
-### Properties
+![Image appearance](images/ImageAppearance.png)
 
-#### url-pattern
-The regex pattern to which a URL should conform for this representation. More than one url-pattern properties can be added. The URL should conform to at least one of the patterns.
+### Form appearance
+The form appearance is used to give the user the opportunity to enter query parameters. Support is available for various data types, such as date pickers, text input, file upload and selecting a value from a list. A combination of a form appearance and some other appearance gives you the possibility to create dynamic result sets, where the user can enter there parameters. A typical use is the search form.
 
-#### applies-to
-The applies-to property is used in three different ways:
+![Form appearance](images/FormAppearance.png)
 
-- When used as a property of a Representation, it states the pattern that should match the resource description. For example: `[rdf:type owl:Class]` is a pattern that matches all resources of the type owl:Class.
-- When used as a property of a Fragment, it defines the property or the variable for which the fragment is defined. For example: `elmo:applies-to rdfs:label` states that the frament is used for a rdfs:label property, and `elmo;applies-to "graph"` states that the fragement is used for the variable ?graph.
+### Text appearance
+To display "regular" text documents, you can use the text appearance.
 
-#### query
-The property that defines the SPARQL query used for the representation.
+![Text appearance](images/TextAppearance.png)
 
-#### data
-Some static data.
+### Navbar and search appearance
+A navbar appearance creates a navigation bar with drop down menus.
 
-#### contains
-States that a representation contains some other representations. All containing representations will be presented below each other.
+![Navbar appearance](images/NavbarAppearance.png)
 
-#### index
-States the order in which fragments or representations are presented.
+You can also include a search form in the navbar. The search query can be specified, as well as a specific search form for more advanced search queries.
 
-#### html
-States that the object contains a string with html formatting. This property should be used with a HtmlAppearance.
+![Search appearance](images/SearchAppearance.png)
