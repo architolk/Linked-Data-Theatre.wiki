@@ -19,19 +19,20 @@ There are three ways to control the return format:
 
 These formats are accepted by the Linked Data Theatre:
 
-| Ext | Accept-header                                                               | Format                        |
-|---------|-------------------------------------------------------------------------|-------------------------------|
-|         | text/html                                                               | (Default) HTML representation |
-| xml     | application/rdf+xml                                                     | RDF in XML format             |
-| txt     | text/plain                                                              | Plain text                    |
-| ttl     | text/turtle                                                             | RDF in turtle format          |
-| json    | application/json                                                        | RDF in json-ld format         |
-| xlsx    | application/vnd.openxmlformats-officedocument.spreadsheetml.sheet       | Microsoft Excel format        |
-| docx    | application/vnd.openxmlformats-officedocument.wordprocessingml.document | Microsoft Word format         |
-| xmi     | application/vnd.xmi+xml                                                 | XMI format                    |
-| graphml |                                                                         | Graphml                       |
-| yed     |                                                                         | Format of the yEd editor      |
-| query   |                                                                         | (Debugging) shows the query   |
+| Ext | Accept-header                                                               | Format                           |
+|---------|-------------------------------------------------------------------------|----------------------------------|
+|         | text/html                                                               | (Default) HTML representation    |
+| xml     | application/rdf+xml                                                     | RDF in XML format                |
+| txt     | text/plain                                                              | Plain text                       |
+| csv     | text/csv                                                                | Comma separated values ([RFC4180](https://www.ietf.org/rfc/rfc4180.txt)) |
+| ttl     | text/turtle                                                             | RDF in turtle format             |
+| json    | application/json                                                        | RDF in json-ld format            |
+| xlsx    | application/vnd.openxmlformats-officedocument.spreadsheetml.sheet       | Microsoft Excel format           |
+| docx    | application/vnd.openxmlformats-officedocument.wordprocessingml.document | Microsoft Word format            |
+| xmi     | application/vnd.xmi+xml                                                 | XMI format                       |
+| graphml |                                                                         | Graphml                          |
+| yed     |                                                                         | Format of the yEd editor         |
+| query   |                                                                         | (Debugging) shows the query      |
 
 ## Examples to start with
 All examples use the following prefixes:
