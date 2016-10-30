@@ -1,4 +1,5 @@
 * [home][Home]
+* Using the theatre
 * Configuring the theatre
  * Representation
  * Part
