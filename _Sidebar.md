@@ -8,4 +8,4 @@
  * [TableAppearance][TableAppearance]
 
 [home]: https://github.com/architolk/Linked-Data-Theatre/wiki
-[TableAppearance]: /TableAppearance.md
+[TableAppearance]: TableAppearance.md
