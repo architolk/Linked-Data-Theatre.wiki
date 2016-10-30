@@ -1,11 +1,11 @@
-# Configuring the theatre
+### Configuring the theatre
 
 * Representation
 * Part
 * Query
 * Container
 
-# Appearances
+### Appearances
 
 * [TableAppearance][TableAppearance]
 
