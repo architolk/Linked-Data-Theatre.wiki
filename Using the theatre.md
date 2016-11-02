@@ -31,6 +31,7 @@ These formats are accepted by the Linked Data Theatre:
 | json    | application/json                                                        | RDF in json-ld format            |
 | xlsx    | application/vnd.openxmlformats-officedocument.spreadsheetml.sheet       | Microsoft Excel format           |
 | docx    | application/vnd.openxmlformats-officedocument.wordprocessingml.document | Microsoft Word format            |
+| pdf     | application/pdf                                                         | PDF format                       |
 | xmi     | application/vnd.xmi+xml                                                 | XMI format                       |
 | graphml |                                                                         | Graphml                          |
 | yed     |                                                                         | Format of the yEd editor         |

@@ -23,6 +23,19 @@ Let's say that you've named your configuration `myfirstconfig.ttl` and you use a
 
 Instead of using curl upload, you could also edit or upload your configuration files using the LDT management interface. The management interface for the LDT is located at `/backstage` (as would be appropriate for a theate!). The backstage only works for a correctly configured LDT in combination with Virtuoso.
 
+### Basic structure of a configuration
+Every type of page or resource you want to show to your audience is represented in your configuration as an `elmo:Representation`. The basic structure of a representation contains the following items:
+
+1. The type of the representation (e.g.: `elmo:Representation`);
+2. A statement in what situation the representation should be used:
+  - `elmo:url-pattern`: for a particular URL pattern;
+  - `elmo:uri-pattern`: for a particular URI pattern (of the resource);
+  - `elmo:applies-to`: for a partical type of resource.
+3. Declaration of the elmo:Appearance that should be used;
+4. The SPARQL query that is executed *or* the some set of literal data.
+
+This wiki contains a separate page for every appearance that can be used with the theatre (please look at the sidebar). But let us first look at some easey examples. 
+
 ### Examples to start with
 All examples use the following prefixes:
 
@@ -59,7 +72,7 @@ The hello-world example didn't actually uses a triple store to fetch any data. T
 	<showGraphs> a elmo:Representation;
 		elmo:url-pattern "/query/showGraphs$";
 		elmo:query '''
-			SELECT DISTINCT ?graph count(?x) as ?tripleCount
+			SELECT DISTINCT ?graph (count(?x) as ?tripleCount)
 			WHERE {
 				GRAPH ?graph {
 					?x?y?z
@@ -86,7 +99,7 @@ The Linked Data Theatre uses the names of the variables to display the table hea
 			rdfs:label "Triple count"@en
 		];
 		elmo:query '''
-			SELECT DISTINCT ?graph count(?x) as ?tripleCount
+			SELECT DISTINCT ?graph (count(?x) as ?tripleCount)
 			WHERE {
 				GRAPH ?graph {
 					?x?y?z
