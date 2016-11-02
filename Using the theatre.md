@@ -21,7 +21,7 @@ There are three ways to control the return format:
 
 These formats are accepted by the Linked Data Theatre:
 
-| Ext | Accept-header                                                               | Format                           |
+| Ext     | Accept-header                                                           | Format                           |
 |---------|-------------------------------------------------------------------------|----------------------------------|
 |         | text/html                                                               | (Default) HTML representation    |
 | xml     | application/rdf+xml                                                     | RDF in XML format                |

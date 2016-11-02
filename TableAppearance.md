@@ -1,5 +1,7 @@
 A `TableAppearance` is one of the two default appearances of the LDT. A table appearance will be used any time the dataset is the result of a SELECT query and no appearance is explicitely defined with the representation.
 
+![Table appearance](TableAppearance.png)
+
 By default, for every variable in the SELECT query, a column will be presented. The name of the column will be the same as the name of the variable.
 
 Some variable-names are considered "special":
@@ -9,6 +11,7 @@ Some variable-names are considered "special":
 - Any variable of the form `{name}_details` will be used to...
 - Any variable of the form `{name}_uri` will be used to...
 
+#### Tweaking the appearance
 The column title and some other properties can be controled by a `elmo:fragment` property. The following properties can be definied:
 
 - (mandatory): `elmo:applies-to` states the variable (as as literal) to which the fragment applies.
@@ -16,8 +19,48 @@ The column title and some other properties can be controled by a `elmo:fragment`
 - `elmo:appearance` defines an appearance for the label. Usable appearances are:
 	- HiddenAppearance: hide the particular column;
 	- HtmlAppearance: the column contains html.
+	- MarkdownAppearance: the column contains Markdown.
 - `html:link` defines a custom link for the column;
 - `elmo:name` defines the name of the parameter for that column;
 - `elmo:index` defines the order of the columns (does this work???);
 - `html:glossary` refers to a representation containing glossary terms. The values of this column will be parsed: any term from the glossary will get a hyperlink.
 - `elmo:template` defines a template to be used. (how does this work???).
+- `rdf:value` sets a specific value for the column (overrides the actual value).
+
+#### Example
+
+	stage:TableAppearance a elmo:Part;
+		elmo:appearance elmo:TableAppearance;
+		elmo:fragment [
+			elmo:applies-to "concept";
+			rdfs:label "Concept";
+		];
+		elmo:fragment [
+			elmo:applies-to "definition";
+			rdfs:label "Definition"@en;
+			rdfs:label "Definitie"@nl;
+		];
+		elmo:fragment [
+			elmo:applies-to "versions";
+			rdfs:label "Versions";
+			rdf:value "Show versions";
+			html:link "/query/versions";
+		];
+		elmo:fragment [
+			elmo:applies-to "graph";
+			elmo:appearance elmo:HiddenAppearance;
+			elmo:name "graph";
+		];
+		elmo:query '''
+			SELECT ?concept ?concept_label (?concept as ?versions) ?definition
+			WHERE {
+				GRAPH ?graph {
+					?concept rdf:type skos:Concept.
+					?concept rdfs:label ?concept_label.
+					OPTIONAL {
+						?concept skos:definition ?definition
+					}
+				}
+			}
+		''';
+	.

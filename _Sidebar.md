@@ -1,11 +1,12 @@
 * [Home](https://github.com/architolk/Linked-Data-Theatre/wiki)
+* [Theatre installation](Theatre installation)
 * [Using the theatre](Using the theatre)
 * [Configuring the theatre](Theatre configuration)
  * [Representation](Representation)
  * [Part](Part)
  * [Query](Query)
  * [Container](Container)
-* Appearances
+* [Appearances](Appearances)
  * [TableAppearance](TableAppearance)
  * [ContentAppearance](ContentAppearance)
-
+* [LDT Vocabulary](Vocabulary)
