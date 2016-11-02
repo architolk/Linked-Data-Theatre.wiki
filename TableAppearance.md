@@ -29,6 +29,8 @@ The column title and some other properties can be controled by a `elmo:fragment`
 
 #### Example
 
+This example shows a Table appearance as a part of some representation.
+
 	stage:TableAppearance a elmo:Part;
 		elmo:appearance elmo:TableAppearance;
 		elmo:fragment [
