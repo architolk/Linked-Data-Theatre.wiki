@@ -3,7 +3,7 @@ You want to present your Linked Data in the most fashionable way! So we provide 
 The second column states for what kind of SPARQL query you can use the appearance: SELECT and/or CONSTRUCT.
 
 | Appearance             | S/C | Description |
-|------------------------|-------------------|
+|------------------------|-----|-------------|
 | TableAppearance        | S+C | A paginated and searchable table |
 | ShortTableAppearance   | S+C | A table, without pages (use this if you only have a small number of results) |
 | ContentAppearance      |  C  | A two column table per resource, first column = property, second column = value. |
