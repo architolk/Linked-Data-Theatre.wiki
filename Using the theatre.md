@@ -1,10 +1,8 @@
-# Linked Data Theatre usage
-
 You could see the Linked Data Theatre (LDT) as just another webserver: it responds to http requests as you would expect from a regular webserver.
 
-The difference is that the LDT doesn't serve webpages, but serves Linked Data, represented in the format that the user requests (html, xml, json, etc).
+The difference is that the LDT doesn't serve regular webpages from a filesystem, but serves Linked Data, represented in the format that the user requests (html, xml, json, etc).
 
-## URI template and return formats
+### URI template and return formats
 The Linked Data Theatre uses a specific URL template to know which representation should be presented:
 
 - `http://{Domain Name}/{Subdomain}/id/{ref}` redirects (303) to:
@@ -38,14 +36,14 @@ These formats are accepted by the Linked Data Theatre:
 | yed     |                                                                         | Format of the yEd editor         |
 | query   |                                                                         | (Debugging) shows the query      |
 
-## Examples to start with
+### Examples to start with
 All examples use the following prefixes:
 
 	PREFIX elmo: <http://bp4mc2.org/elmo/def#>
 	PREFIX html: <http://www.w3.org/1999/xhtml/vocab#>
 	PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> 
 
-### Hello world example
+#### Hello world example
 Your first LDT example might look like this:
 
 	<helloWorld> a elmo:Representation;
@@ -67,7 +65,7 @@ Let's look at this example:
 - The third line states that this represenation should appear as an html-appearance. This means that the data is interpreted as plain html.
 - The last lines state that this representation contains some (static) data: the html that should be presented to the user.
 
-### First SPARQL example
+#### First SPARQL example
 The hello-world example didn't actually uses a triple store to fetch any data. The next example will fetch all graphs from the triple store.
 
 	<showGraphs> a elmo:Representation;
@@ -84,7 +82,7 @@ The hello-world example didn't actually uses a triple store to fetch any data. T
 
 Instead of the `elmo:data` triple, an `elmo:query` triple is included. This query contains the sparql query that is executed against the triple store. You might notice that this example doesn't contain an `elmo:appearance`. The LDT will use the default appearance for a SELECT query: elmo:TableAppearance.
 
-### Changing the header of a table
+#### Changing the header of a table
 The Linked Data Theatre uses the names of the variables to display the table headers. You might change this, or even include multiple languages.
 
 	<showGraphs2> a elmo:Representation;
@@ -111,7 +109,7 @@ The Linked Data Theatre uses the names of the variables to display the table hea
 
 You'll notice the inclusion of two elmo:fragment statements. These statements are pretty self-explaining: the first line states to which variable the fragment should apply, the next two lines state the label for the header, in English and in Dutch.
 
-### Using a different SPARQL endpoint
+#### Using a different SPARQL endpoint
 The Linked Data Theatre is capable of accessing any available SPARQL endpoint (if the server has the appropriate connection). The remaining of our examples will use the data of the DBPedia endpoint.
 
 	<dbpedia> a elmo:Representation;
@@ -127,7 +125,7 @@ The Linked Data Theatre is capable of accessing any available SPARQL endpoint (i
 	.
 The `elmo:endpoint` statement is used to indicate the remote SPARQL endpoint.
 
-### Representing data of one resource
+#### Representing data of one resource
 It is quite common to only show data of one resource. You can use a CONSTRUCT query for such situations. You can also use special URI-parameters to include in you statement. `@SUBJECT@` will always contain the URI of the subject resource, and `@LANGUAGE@` the current language of the user (as configured in the user's browser). Other parameters are accessible by simple using the pattern `@<parameter name in capitals>@`. The following example returns all available triples about the city of Amersfoort in DBPedia.
 
 	<amersfoort> a elmo:Representation;

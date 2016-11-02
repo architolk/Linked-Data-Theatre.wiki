@@ -15,10 +15,10 @@ Welcome tot the wiki of the Linked Data Theatre (LDT). The Linked Data Theatre i
 This wiki contains all the information you need to use the Linked Data Theatre:
 
 - What is the Linked Data Theatre? (this page);
-- How do I [use the Linked Data Theatre](TheatreUsage.md)?
-- How do I [configure the Linked Data Theatre](TheatreConfiguration.md)?
-- How do I [install the Linked Data Theatre](TheatreInstallation.md)?
-- How do I [build the Linked Data Theatre myself](TheatreBuilding.md)?
+- How do I [use the Linked Data Theatre](Using the Theatre)?
+- How do I [configure the Linked Data Theatre](Theatre configuration)?
+- How do I [install the Linked Data Theatre](Theatre installation)?
+- How do I [build the Linked Data Theatre myself](Theatre building)?
 
 Most of the images are included in [this slide deck](slides.pptx).
 
