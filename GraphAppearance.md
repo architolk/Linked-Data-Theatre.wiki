@@ -18,6 +18,7 @@ The query you specify for the graph appearance will be executed every time you "
 The appearance of each row can be changed with the `elmo:fragment` statement:
 
 - (mandatory): `elmo:applies-to` states the predicate to which the fragment applies.
+- `xhtml:stylesheet` states the particular css stylesheet to be used for a particular shape style. Your query result should include an `elmo:style` property that refers to the particular style fragment.
 
 #### Example
 The first example creates a very simple graph appearance, showing every outgoing relations of a resource
@@ -79,6 +80,66 @@ The second example enhances the first one, and includes also all incomming relat
 				{
 					?fromperson ?fromrelation <@SUBJECT@>.
 					?fromperson rdfs:label ?frompersonlabel.
+				}
+		''';
+	.
+
+The third example enhances the second one, and includes a legend. It shows how you can add colors to enhance the visualization.
+
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix xhtml: <http://www.w3.org/1999/xhtml/vocab#>.
+	@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+	@prefix stage: <http://localhost:8080/stage#>. 
+	stage:GraphAppearanceSimple	a	elmo:Part;
+		elmo:appearance elmo:GraphAppearance;
+		elmo:fragment [
+			elmo:applies-to "Concept";
+			html:stylesheet '''
+				fill: red;
+				fill-opacity: .3;
+				stroke: #666;
+			''';
+		];
+		elmo:fragment [
+			elmo:applies-to "Class";
+			html:stylesheet '''
+				fill: blue;
+				fill-opacity: .3;
+				stroke: #666;
+			''';
+		];
+		elmo:query '''
+			construct {
+				<@SUBJECT@> rdfs:label ?subjectlabel.
+				<@SUBJECT@> elmo:style ?subjecttype.
+
+				<@SUBJECT@> ?torelation ?toperson.
+				?toperson rdfs:label ?topersonlabel.
+				?toperson elmo:style ?topersonstyle.
+
+				?fromperson ?fromrelation <@SUBJECT@>.
+				?fromperson rdfs:label ?frompersonlabel.
+				?fromperson elmo:style ?frompersontype.
+				
+				skos:Concept elmo:name "Concept".
+				owl:Class elmo:name "Class".
+			}
+			where {
+				{
+					<@SUBJECT@> rdfs:label ?subjectlabel.
+					<@SUBJECT@> rdf:type ?subjecttype.
+				}
+				UNION
+				{
+					<@SUBJECT@> ?torelation ?toperson.
+					?toperson rdfs:label ?topersonlabel.
+					?toperson rdf:type ?topersontype.
+				}
+				UNION
+				{
+					?fromperson ?fromrelation <@SUBJECT@>.
+					?fromperson rdfs:label ?frompersonlabel.
+					?fromperson rdf:type ?frompersontype.
 				}
 		''';
 	.
