@@ -6,7 +6,8 @@ The graph appearance show all triples in your result set as a node-edge-node gra
 
 The graph appearance **ONLY** works if a subject is present in the http-request. You could use one of the following approaches:
 
-|----
+| Approach | Example | Description |
+|----------|---------|-------------|
 | URI-dereferencing | http://localhost:8080/id/person/JohnDoe | You use this pattern if you want a Graph appearance on the "default" page for a resource, and you "own" the resource (e.g.: the domain of the resource is the same as the domain of your theatre). You probably want to combine this with a content appearance. |
 | Foreign resources | http://localhost:8080/resource?subject=http://dbpedia.org/resource/Amersfoort | You use this pattern if you want a Graph apperance on the "default" page for a resource, but the resource URI is some external URI. |
 | Special page | http://localhost:8080/query/graphical?subject=http://localhost:8080/id/person/JohnDoe | You use this pattern if you want a special Graph appearance, but the page differs from the "default" page. |
