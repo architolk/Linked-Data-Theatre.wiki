@@ -16,12 +16,16 @@ The appearance of each row can be changed with the `elmo:fragment` statement:
 	- HtmlAppearance: the row contains html;
 	- MarkdownAppearance: the row contains markdown;
 	- GlobalLink: the hyperlink will reference the original URL, and will not dereference to the Linked Data Theatre in case of a domain difference between the original URL and the Linked Data Theatre (URN will still be dereferenced).
-- `html:glossary` refers to a representation containing glossary terms. The values of this column will be parsed: any term from the glossary will get a hyperlink.
+- `xhtml:glossary` refers to a representation containing glossary terms. The values of this column will be parsed: any term from the glossary will get a hyperlink.
 
 #### Example
 
 This example shows a content appearance that is used whenever a resource of type `skos:Concept` is requested.
 
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix xhtml: <http://www.w3.org/1999/xhtml/vocab#>.
+	@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+	@prefix stage: <http://localhost:8080/stage#>. 
 	stage:ContentAppearance a elmo:Representation;
 		elmo:applies-to [rdf:type skos:Concept];
 		elmo:appearance elmo:ContentAppearance;

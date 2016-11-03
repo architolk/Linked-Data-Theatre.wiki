@@ -9,3 +9,7 @@ The appearance of each row can be changed with the `elmo:fragment` statement:
 
 #### Example
 
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix xhtml: <http://www.w3.org/1999/xhtml/vocab#>.
+	@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+	@prefix stage: <http://localhost:8080/stage#>. 

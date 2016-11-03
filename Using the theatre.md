@@ -41,13 +41,14 @@ These formats are accepted by the Linked Data Theatre:
 All examples use the following prefixes:
 
 	PREFIX elmo: <http://bp4mc2.org/elmo/def#>
-	PREFIX html: <http://www.w3.org/1999/xhtml/vocab#>
+	PREFIX xhtml: <http://www.w3.org/1999/xhtml/vocab#>
 	PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> 
+	PREFIX stage: <http://localhost:8080/stage#> 
 
 #### Hello world example
 Your first LDT example might look like this:
 
-	<helloWorld> a elmo:Representation;
+	stage:helloWorld a elmo:Representation;
 		elmo:url-pattern "/query/helloWorld$";
 		elmo:appearance elmo:HtmlAppearance;
 		elmo:data [
@@ -69,10 +70,10 @@ Let's look at this example:
 #### First SPARQL example
 The hello-world example didn't actually uses a triple store to fetch any data. The next example will fetch all graphs from the triple store.
 
-	<showGraphs> a elmo:Representation;
+	stage:showGraphs a elmo:Representation;
 		elmo:url-pattern "/query/showGraphs$";
 		elmo:query '''
-			SELECT DISTINCT ?graph count(?x) as ?tripleCount
+			SELECT DISTINCT ?graph (count(?x) as ?tripleCount)
 			WHERE {
 				GRAPH ?graph {
 					?x?y?z
@@ -86,7 +87,7 @@ Instead of the `elmo:data` triple, an `elmo:query` triple is included. This quer
 #### Changing the header of a table
 The Linked Data Theatre uses the names of the variables to display the table headers. You might change this, or even include multiple languages.
 
-	<showGraphs2> a elmo:Representation;
+	stage:showGraphs2 a elmo:Representation;
 		elmo:url-pattern "/query/showGraphs2$";
 		elmo:fragment [
 			elmo:applies-to "graph";
@@ -99,7 +100,7 @@ The Linked Data Theatre uses the names of the variables to display the table hea
 			rdfs:label "Triple count"@en
 		];
 		elmo:query '''
-			SELECT DISTINCT ?graph count(?x) as ?tripleCount
+			SELECT DISTINCT ?graph (count(?x) as ?tripleCount)
 			WHERE {
 				GRAPH ?graph {
 					?x?y?z
@@ -113,7 +114,7 @@ You'll notice the inclusion of two elmo:fragment statements. These statements ar
 #### Using a different SPARQL endpoint
 The Linked Data Theatre is capable of accessing any available SPARQL endpoint (if the server has the appropriate connection). The remaining of our examples will use the data of the DBPedia endpoint.
 
-	<dbpedia> a elmo:Representation;
+	stage:dbpedia a elmo:Representation;
 		elmo:url-pattern "/query/dbpedia$";
 		elmo:endpoint <http://dbpedia.org/sparql>;
 		elmo:query '''
@@ -129,7 +130,7 @@ The `elmo:endpoint` statement is used to indicate the remote SPARQL endpoint.
 #### Representing data of one resource
 It is quite common to only show data of one resource. You can use a CONSTRUCT query for such situations. You can also use special URI-parameters to include in you statement. `@SUBJECT@` will always contain the URI of the subject resource, and `@LANGUAGE@` the current language of the user (as configured in the user's browser). Other parameters are accessible by simple using the pattern `@<parameter name in capitals>@`. The following example returns all available triples about the city of Amersfoort in DBPedia.
 
-	<amersfoort> a elmo:Representation;
+	stage:amersfoort a elmo:Representation;
 		elmo:url-pattern "/query/amersfoort";
 		elmo:endpoint <http://dbpedia.org/sparql>;
 		elmo:query '''
