@@ -56,13 +56,16 @@ The examples above used pages that actually contained linked data. But normal we
 
 	stage:SchemaOrgPerson a elmo:Representation;
 		elmo:query '''
-			CONSTRUCT ?s ?p ?o
+			CONSTRUCT {?s ?p ?o}
 			WHERE {
-				SERVICE <http://localhost:8080/url> {
-					?s ?p ?o
+				{
+					SELECT * WHERE {
+						SERVICE <http://localhost:8080/url> {
+							?s rdfs:isDefinedBy <http://www.imdb.com/title/tt0306414>.
+							?s ?p ?o
+						}
+					}
 				}
-				FILTER (?s = <http://schema.org/Person)
 			}
 		''';
 	.
-
