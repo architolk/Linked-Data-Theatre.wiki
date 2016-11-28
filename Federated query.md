@@ -1,4 +1,4 @@
-You specify how the Linked Data Theatre retrieves the data. One way is to specify a sparql statement. SPARQL include the option to retrieve data from multiple SPARQL endpoint (federated queries). You can use this capability to access multiple endpoint, for example:
+You specify how the Linked Data Theatre retrieves the data. One way is to specify a sparql statement. SPARQL includes the option to retrieve data from multiple SPARQL endpoint (federated queries). You can use this capability to access multiple endpoints, for example:
 
 	stage:DBPediaQuery a elmo:Representation;
 		elmo:query '''
@@ -14,9 +14,9 @@ You specify how the Linked Data Theatre retrieves the data. One way is to specif
 		''';
 	.
 	
-There is a lot of Linked Data available on the web, but only a few sites have an open endpoint. What if the data is available as linked data, but not via a SPARQL endpoint?
+A lot of Linked Data is available on the web, but only a few sites have an open SPARQL endpoint. What if the data is available as linked data, but not via a SPARQL endpoint?
 
-The theatre has the ability to perform a webpage call, but what if you want to include data from multiple endpoints? In such a case, you can use the 'virtual sparql endpoint' that is included with the LDT:
+The theatre has the ability to perform a [webpage call](Webpage and service call), but what if you want to include data from multiple endpoints? In such a case, you can use the 'virtual sparql endpoint' that is included with the LDT:
 
 	stage:DBPediaQuery a elmo:Representation;
 		elmo:query '''
@@ -49,3 +49,20 @@ In some cases, you want to retrieve *any* information of a page, regardless the 
 			}
 		''';
 	.
+
+This example retrieves all triples from the page `http://dbpedia.org/data/Amersfoort.rdf`.
+
+The examples above used pages that actually contained linked data. But normal webpages are possible as well, as long as they contain some markup. This is the same way that search engines look at pages!
+
+	stage:SchemaOrgPerson a elmo:Representation;
+		elmo:query '''
+			CONSTRUCT ?s ?p ?o
+			WHERE {
+				SERVICE <http://localhost:8080/url> {
+					?s ?p ?o
+				}
+				FILTER (?s = <http://schema.org/Person)
+			}
+		''';
+	.
+
