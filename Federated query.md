@@ -3,13 +3,12 @@ You specify how the Linked Data Theatre retrieves the data. One way is to specif
 	stage:DBPediaQuery a elmo:Representation;
 		elmo:query '''
 			CONSTRUCT {
-				?s ?p ?o
+				<http://dbpedia.org/resource/Stad> ?p ?o
 			}
 			WHERE {
 				SERVICE <http://dbpedia.org/sparql> {
-					?s ?p ?o
+					<http://dbpedia.org/resource/Stad> ?p ?o
 				}
-				FILTER (?s = <http://dbpedia.org/resource/Amersfoort>)
 			}
 		''';
 	.
@@ -21,13 +20,12 @@ The theatre has the ability to perform a [webpage call](Webpage and service call
 	stage:DBPediaQuery a elmo:Representation;
 		elmo:query '''
 			CONSTRUCT {
-				?s ?p ?o
+				<http://dbpedia.org/resource/Stad> ?p ?o
 			}
 			WHERE {
 				SERVICE <http://localhost:8080/url> {
-					?s ?p ?o
+					<http://dbpedia.org/resource/Stad> ?p ?o
 				}
-				FILTER (?s = <http://dbpedia.org/resource/Amersfoort>)
 			}
 		''';
 	.
@@ -43,8 +41,9 @@ In some cases, you want to retrieve *any* information of a page, regardless the 
 			SELECT ?s ?p ?o
 			WHERE {
 				SERVICE <http://localhost:8080/url> {
-					?s rdfs:isDefinedBy <http://dbpedia.org/data/Amersfoort.rdf>.
-					?s ?p ?o
+					GRAPH <http://dbpedia.org/data/Amersfoort.rdf> {
+						?s ?p ?o
+					}
 				}
 			}
 		''';
@@ -61,8 +60,9 @@ The examples above used pages that actually contained linked data. But normal we
 				{
 					SELECT * WHERE {
 						SERVICE <http://localhost:8080/url> {
-							?s rdfs:isDefinedBy <http://www.imdb.com/title/tt0306414>.
-							?s ?p ?o
+							GRAPH <http://www.imdb.com/title/tt0306414> {
+								?s ?p ?o
+							}
 						}
 					}
 				}
