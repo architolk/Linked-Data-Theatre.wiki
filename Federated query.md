@@ -3,11 +3,11 @@ You specify how the Linked Data Theatre retrieves the data. One way is to specif
 	stage:DBPediaQuery a elmo:Representation;
 		elmo:query '''
 			CONSTRUCT {
-				<http://dbpedia.org/resource/Stad> ?p ?o
+				<http://dbpedia.org/resource/Amersfoort> ?p ?o
 			}
 			WHERE {
 				SERVICE <http://dbpedia.org/sparql> {
-					<http://dbpedia.org/resource/Stad> ?p ?o
+					<http://dbpedia.org/resource/Amersfoort> ?p ?o
 				}
 			}
 		''';
@@ -20,11 +20,11 @@ The theatre has the ability to perform a [webpage call](Webpage and service call
 	stage:DBPediaQuery a elmo:Representation;
 		elmo:query '''
 			CONSTRUCT {
-				<http://dbpedia.org/resource/Stad> ?p ?o
+				<http://dbpedia.org/resource/Amersfoort> ?p ?o
 			}
 			WHERE {
 				SERVICE <http://localhost:8080/url> {
-					<http://dbpedia.org/resource/Stad> ?p ?o
+					<http://dbpedia.org/resource/Amersfoort> ?p ?o
 				}
 			}
 		''';
