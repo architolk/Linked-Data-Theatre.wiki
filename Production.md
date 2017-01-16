@@ -9,7 +9,7 @@ As with a container, the URI of a production **must** be the same as the URL you
 The following properties can be defined for a production:
 
 - (mandatory) `elmo:contains` states a scene that is part of this production. You can also include representations (like a menu). These representations will be depicted in the resultscreen (after the production has been executed). You might want to reuse scenes with multiple productions.
-- (optional) `elmo:queryForm` states an [elmo:Form](FormApperance) that is presented whenever some parameter is not present. You could use this form to enter some data that is used with the production (for example: the named graph that will contain the created triples).
+- (optional) `elmo:queryForm` states an [elmo:Form](FormAppearance) that is presented whenever some parameter is not present. You could use this form to enter some data that is used with the production (for example: the named graph that will contain the created triples).
 
 A scene can have the following properties:
 
