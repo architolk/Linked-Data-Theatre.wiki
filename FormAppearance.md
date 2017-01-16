@@ -9,6 +9,10 @@ The appearance of each row can be changed with the `elmo:fragment` statement:
 - (optional): `elmo:constraint` states some constraint with regard to the parameter. You will use `elmo constraint elmo:MandatoryConstraint` to specifiy that the parameter is mandatory (should be present).
 - (optional): `rdfs:label` states the label that is used for the input field.
 - (optional): `elmo:valuesFrom` creates a drop-down list. This predicate should refer to some representation (probably a hidden representation). Please note that you **must** include this representation within the main representation (as depicted in the example below).
+- (optional): `elmo:valueDatatype` states the datatype of the parameter. The kind of input is derived from the datatype:
+	- `dcmitype:Dataset` will create a file upload field;
+	- `xsd:String` will create a text area input;
+	- `xsd:Date` will create a datepicker.
 - (optional): `elmo:index` states the order of the fields.
 - (optional): `elmo:appearance` states a particular appearance. You would only use this with a elmo:SubmitAppereance, which creates a button. In this particular case, you won't have to specify a `elmo:applies-to`.
 
