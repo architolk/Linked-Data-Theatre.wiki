@@ -5,6 +5,7 @@
  * [Sparql query](Sparql query)
  * [Webpage and service call](Webpage and service call)
  * [Federated query](Federated query)
+ * [Federated query - advanced](Federated query - advanced)
 * [Configuring the theatre](Theatre configuration)
  * [Representation](Representation)
  * [Part](Part)
