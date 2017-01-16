@@ -2,7 +2,7 @@ You can use a query to create a reusable query. At this moment, you can only use
 
 A query should have a `rdfs:label` property, without such a property, the query will not be visible in the drop-down box at the sparql page.
 
-Example:
+#### Example
 
 	stage:query a elmo:Query;
 		rdfs:label "Number of triples in the store";
