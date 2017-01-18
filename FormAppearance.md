@@ -49,7 +49,7 @@ To use a Form appearance, you create a relationship between a representation and
 			elmo:applies-to "type";
 			rdfs:label "Klasse"@nl;
 			rdfs:label "Class"@en;
-			elmo:valueFrom stage:search_classes;
+			elmo:valuesFrom stage:search_classes;
 			elmo:constraint elmo:MandatoryConstraint;
 			elmo:index "2";
 		];
