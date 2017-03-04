@@ -46,22 +46,22 @@ It is possible to change the configuration via the backstage. And you can even i
 3. Create a new, empty file with the name `empty.ttl`.
 4. Create a script file `upload.bat` with the following instructions:
 
-	@echo off
-	echo Empty graph
-	curl.exe -X PUT -T empty.ttl http://localhost:8890/sparql-graph-crud?graph-uri=http://localhost:8080/stage
-	cd tutorial
-	for %%y in (*.ttl) do (
-		echo %%~ny
-		curl.exe -X POST -T %%y http://localhost:8890/sparql-graph-crud?graph-uri=http://localhost:8080/stage
-	)
-	echo Done
-	pause
+		@echo off
+		echo Empty graph
+		curl.exe -X PUT -T empty.ttl http://localhost:8890/sparql-graph-crud?graph-uri=http://localhost:8080/stage
+		cd tutorial
+		for %%y in (*.ttl) do (
+			echo %%~ny
+			curl.exe -X POST -T %%y http://localhost:8890/sparql-graph-crud?graph-uri=http://localhost:8080/stage
+		)
+		echo Done
+		pause
 
 5. Check if the script works, you should get the result below:
 
-	Empty graph
-	Done
-	Press any key to continue. . .
+		Empty graph
+		Done
+		Press any key to continue. . .
 
 You should store all files created in this tutorial in the subfolder `tutorial`. The name of the file doesn't matter, as long as it ends with `.ttl`.
 
@@ -86,4 +86,5 @@ Your first try at the Linked Data Theatre would be the infamous *hello world* ap
 		]
 	.
 
-	
+Execute the `upload.bat` script and look at the result at [http://localhost:8080/query/helloWorld](http://localhost:8080/query/helloWorld) You should get something like the screenshot below.
+![hello world](helloWorld.png)
