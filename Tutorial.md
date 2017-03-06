@@ -304,10 +304,10 @@ Most applications need some kind of menu. You can create a menu using the Navbar
 
 Let's start with putting our current examples in a menu:
 
-@prefix elmo: <http://bp4mc2.org/elmo/def#>.
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-@prefix xhtml: <http://www.w3.org/1999/xhtml/vocab#>.
-@prefix stage: <http://localhost:8080/stage#>.
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+	@prefix xhtml: <http://www.w3.org/1999/xhtml/vocab#>.
+	@prefix stage: <http://localhost:8080/stage#>.
 
 	stage:menu a elmo:Representation;
 		elmo:url-pattern "/";
