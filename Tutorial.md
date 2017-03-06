@@ -524,18 +524,58 @@ To convert the data, we can use a production. A production consists of scenes th
 
 You could create the `http://localhost:8080/container/concept` container to examine the result (and even change it), or create some appearance to show the results.
 
-## Federation
-Federation includes:
+## Getting Linked Data from a web page
+We have used sparql endpoints to fetch Linked Data. But what if a SPARQL endpoint is not available, but the data is available as Linked Data on a web page.
 
-- Webpage request
-- Service call (non Linked Data)
-- Virtual sparql endpoint - basic Linked Data
-- Virtual sparql endpoint - combining data
+A typical use case is a the specification of a vocabulary, for example the rdfs vocabulary. The specification is available at [http://www.w3.org/2000/01/rdf-schema](http://www.w3.org/2000/01/rdf-schema), but that's just a web page.
 
-## Basic federation
+You could use the special `elmo:webpage` property. This property replaces the standard `elmo:query` and `elmo:endpoint` properties and fetches the data from the specified webpage. An `elmo:VocabularyAppearance` will look good in this case:
+
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix stage: <http://localhost:8080/stage#>.
+	
+	stage:vocabulary a elmo:Representation;
+		elmo:url-pattern "query/vocabulary$";
+		elmo:appearance elmo:VocabularyAppearance;
+		elmo:webpage "http://www.w3.org/2000/01/rdf-schema";
+	.
+
+## Getting Linked Data from a web service
+It is actually possible to fetch data from a web service, as long as the web service responds with Linked Data, or a translator has been created. In this example we use the Buienradar.xsl translator to show the actual weather forcast:
+
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix stage: <http://localhost:8080/stage#>.
+	
+	stage:buienradar a elmo:Representation;
+		elmo:url-pattern "/query/buienradar$";
+		elmo:appearance elmo:GeoAppearance;
+		elmo:service "http://xml.buienradar.nl";
+		elmo:accept "application/xml";
+		elmo:translator elmo:BuienradarTranslator;
+	.
+
+Another example uses artist data at Musicbrainz. In this case, a graph appearance is used, so it works for any artist from Musicbrainz, for example: [http://localhost:8080/resource?subject=http://musicbrainz.org/ws/2/artist/0383dadf-2a4e-4d10-a46a-e9e041da8eb3](http://localhost:8080/resource?subject=http://musicbrainz.org/ws/2/artist/0383dadf-2a4e-4d10-a46a-e9e041da8eb3)
+
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix stage: <http://localhost:8080/stage#>.
+	
+	stage:musicbrainz a elmo:Representation;
+		elmo:appearance elmo:GraphAppearance;
+		elmo:uri-pattern "^http://musicbrainz.org/ws/2/artist";
+		elmo:service "@SUBJECT@?inc=artist-rels";
+		elmo:accept "application/xml";
+		elmo:translator elmo:MusicbrainzTranslator;
+	.
+
+
+## Federation using a virtual sparql endpoint
 You specify how the Linked Data Theatre retrieves the data. One way is to specify a sparql statement. SPARQL includes the option to retrieve data from multiple SPARQL endpoint (federated queries). You can use this capability to access multiple endpoints, for example:
 
-	stage:DBPediaQuery a elmo:Representation;
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix stage: <http://localhost:8080/stage#>.
+
+	stage:amersfoort3 a elmo:Representation;
+		elmo:url-pattern "query/amersfoort3";
 		elmo:query '''
 			CONSTRUCT {
 				<http://dbpedia.org/resource/Amersfoort> ?p ?o
@@ -550,9 +590,13 @@ You specify how the Linked Data Theatre retrieves the data. One way is to specif
 	
 A lot of Linked Data is available on the web, but only a few sites have an open SPARQL endpoint. What if the data is available as linked data, but not via a SPARQL endpoint?
 
-The theatre has the ability to perform a [webpage call](Webpage and service call), but what if you want to include data from multiple endpoints? In such a case, you can use the 'virtual sparql endpoint' that is included with the LDT:
+In the previous example we have used `elmo:webpage`, but what if you want to include data from multiple endpoints? In such a case, you can use the 'virtual sparql endpoint' that is included with the LDT. Please change the file above into:
 
-	stage:DBPediaQuery a elmo:Representation;
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix stage: <http://localhost:8080/stage#>.
+
+	stage:amersfoort3 a elmo:Representation;
+		elmo:url-pattern "query/amersfoort3";
 		elmo:query '''
 			CONSTRUCT {
 				<http://dbpedia.org/resource/Amersfoort> ?p ?o
@@ -569,26 +613,13 @@ The example above uses the virtual sparql endpoint at `http://localhost:8080/url
 
 In this case, the virtual endpoint retrieves the information at the page `http://dbpedia.org/resource/Amersfoort` and returns any triple ?s?p?o where ?s = `http://dbpedia.org/resource/Amersfoort`.
 
-In some cases, you want to retrieve *any* information of a page, regardless the original URI. In such a case, use the query below:
-
-	stage:DBPediaQuery a elmo:Representation;
-		elmo:query '''
-			SELECT ?s ?p ?o
-			WHERE {
-				SERVICE <http://localhost:8080/url> {
-					GRAPH <http://dbpedia.org/data/Amersfoort.rdf> {
-						?s ?p ?o
-					}
-				}
-			}
-		''';
-	.
-
-This example retrieves all triples from the page `http://dbpedia.org/data/Amersfoort.rdf`.
-
+## Structured data via the virtual sparql endpoint
 The examples above used pages that actually contained linked data. But normal webpages are possible as well, as long as they contain some markup. This is the same way that search engines look at pages!
 
-	stage:SchemaOrgPerson a elmo:Representation;
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix stage: <http://localhost:8080/stage#>.
+
+	stage:lotr a elmo:Representation;
 		elmo:query '''
 			CONSTRUCT {?s ?p ?o}
 			WHERE {
@@ -604,33 +635,3 @@ The examples above used pages that actually contained linked data. But normal we
 			}
 		''';
 	.
-
-## Advanced federation
-Sometimes, you might want to include a result from a web service into your query, but you need to use a web service that doesn't return linked data.
-
-The good news is that you can still use such a web service. The bad news is that you need to do some tinkering.
-
-First lets have a look at the query below:
-
-	select *
-	where {
-		service <http://localhost:8080/url> {
-			graph <http://xml.buienradar.nl> {
-				<http://buienradar.nl/id/weerstation/6260> rdf:value ?temperature
-			}
-		}
-	}
-
-This query resolves some data from the webservice `xml.buienrader.nl`, which gives up to date weather information. We are interested in the temperature from weatherstation 6260.
-
-Unfortunately, the website returns just some plain xml, so we need to do some tinkering.
-
-First, you need to add some information to the file `services.xml`:
-
-	<service applies-to="http://xml.buienradar.nl" accept="application/xml" translator="BuienradarTranslator"/>
-
-- The `applies-to` states the website that you need to configure.
-- THe `accept` states what kind of mime-type is returned from the website. Usefull values are application/xml and application/json.
-- The `translator` refers to an xsl transformation that is used to process the data received from the web service.
-
-Second, you need to write a xsl transformation script and include it in the `/ldt/translators` folder. Some examples are already present, including a `BuienradarTranslator.xsl` script.
