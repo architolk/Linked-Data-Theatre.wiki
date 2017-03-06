@@ -16,7 +16,7 @@ Every site has at least one stage. The mainstage corresponds with the root of a 
 The file `WEB-INF/resource/apps/ld/config.xml` contains the configuration of sites and stages. For this tutorial we will use the default config:
 
 	<theatre configuration-endpoint="http://localhost:8890/sparql" local-endpoint="http://localhost:8890/sparql" sparql="yes">
-		<site domain="http://localhost:8080" backstage="http://localhost:8080>
+		<site domain="localhost:8080" backstage="localhost:8080>
 			<stage /> <!-- mainstage -->
 		</site>
 	</theatre>
