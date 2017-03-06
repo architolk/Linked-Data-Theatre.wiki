@@ -265,7 +265,7 @@ Geospatial information and Linked Data work very well together. So it would be f
 
 > **Warning**: using the pdok endpoint is a bit more complicated than the dbpedia endpoint, because the pdok endpoint is a secure (https) endpoint with a certificate that is not present in the default java keystore. If you experience the error "(xxforms-internal-error)", you have to perform the following steps:
 >
-> 1. Download the files [properties-local.xml](https://github.com/architolk/Linked-Data-Theatre/raw/master/examples/keystore/processors-local.xml) and [ldt.jks](https://github.com/architolk/Linked-Data-Theatre/raw/master/examples/keystore/ldt.jks)
+> 1. Download the files [properties-local.xml](https://github.com/architolk/Linked-Data-Theatre/raw/master/examples/keystore/properties-local.xml) and [ldt.jks](https://github.com/architolk/Linked-Data-Theatre/raw/master/examples/keystore/ldt.jks)
 > 2. Put these files in the `D:/Tomcat/webapps/ROOT/WEB-INF/resources/config directory.
 > 3. If the installation of tomcat is in a different place, please update the file properties-local.xml accordingly.
 > 4. Restart Tomcat.
