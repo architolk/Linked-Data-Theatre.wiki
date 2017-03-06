@@ -298,3 +298,339 @@ We can show the borders of the city of Amersfoort via:
 			}
 		'''
 	.
+
+## Menu
+Most applications need some kind of menu. You can create a menu using the NavbarSearch appearance. This will not only create a menu, but a place to enter a search term as well.
+
+Let's start with putting our current examples in a menu:
+
+@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix xhtml: <http://www.w3.org/1999/xhtml/vocab#>.
+@prefix stage: <http://localhost:8080/stage#>.
+
+	stage:menu a elmo:Representation;
+		elmo:url-pattern "/";
+		elmo:index "~";
+		elmo:appearance elmo:NavbarSearchAppearance;
+		elmo:data [
+			rdfs:label "LDT Tutorial";
+			xhtml:link "/";
+			elmo:data [
+				elmo:index "1";
+				rdfs:label "backstage";
+				xhtml:link "backstage"
+			];
+			elmo:data [
+				elmo:index "2";
+				rdfs:label "Appearances";
+				elmo:data [elmo:index "1"; rdfs:label "Hello world"; xhtml:link "query/helloWorld"];
+				elmo:data [elmo:index "2"; rdfs:label "DBPedia Amersfoort"; xhtml:link "resource?subject=http://nl.dbpedia.org/resource/Amersfoort"];
+				elmo:data [elmo:index "3"; rdfs:label "Geospatial"; xhtml:link "query/geo"]
+			]
+		]
+	.
+
+## Search
+The menu that we have created contains a search input field. It doesn't do anything yet. To enable search, you should create a representation for the url `/query/search`:
+
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix stage: <http://localhost:8080/stage#>.
+	
+	stage:search a elmo:Representation;
+		elmo:url-pattern "/query/search$";
+		elmo:endpoint <http://nl.dbpedia.org/sparql>;
+		elmo:query '''
+			SELECT ?item ?item_label
+			WHERE {
+				?item rdf:type skos:Concept.
+				?item rdfs:label ?item_label.
+				FILTER REGEX(?item_label,"^@TERM@","i")
+			}
+			LIMIT 10
+		''';
+	.
+
+## Input forms
+The search above only works for a certain kind of resource (of type `skos:Concept`. You could remove this limit, but the query would be very slow. We could change this by adding a "advanced" search form, that is only triggered when the user doesn't enter any search term. Change the file above to:
+
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix stage: <http://localhost:8080/stage#>.
+	@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+	
+	stage:search a elmo:Representation;
+		elmo:url-pattern "/query/search$";
+		elmo:contains stage:searchAdvanced;
+		elmo:contains stage:searchClasses;
+		elmo:endpoint <http://nl.dbpedia.org/sparql>;
+		elmo:without-parameter "class";
+		elmo:queryForm stage:searchForm;
+		elmo:query '''
+			SELECT ?item ?item_label
+			WHERE {
+				?item rdf:type skos:Concept.
+				?item rdfs:label ?item_label.
+				FILTER REGEX(?item_label,"^@TERM@","i")
+			}
+			LIMIT 10
+		''';
+	.
+	stage:searchAdvanced a elmo:Part;
+		elmo:endpoint <http://nl.dbpedia.org/sparql>;
+		elmo:with-parameter "class";
+		elmo:query '''
+			SELECT ?item ?item_label
+			WHERE {
+				?item rdf:type <@CLASS@>.
+				?item rdfs:label ?item_label.
+				FILTER REGEX(?item_label,"^@TERM@","i")
+			}
+			LIMIT 10
+		''';
+	.
+	
+	stage:searchForm a elmo:Form;
+		elmo:fragment [
+			elmo:applies-to "class";
+			elmo:valuesFrom stage:searchClasses;
+			elmo:index "1";
+		];
+		elmo:fragment [
+			elmo:applies-to "term";
+			elmo:constraint elmo:MandatoryConstraint;
+			elmo:index "2";
+		];
+		elmo:fragment [
+			elmo:appearance elmo:SubmitAppearance;
+			rdfs:label "Search";
+			elmo:index "3";
+		];
+	.
+	stage:searchClasses a elmo:Part;
+		elmo:appearance elmo:HiddenAppearance;
+		elmo:endpoint <http://dbpedia.org/sparql>;
+		elmo:query '''
+			construct {
+				?class rdfs:label ?classlabel
+			}
+			where {
+				select distinct ?class ?classlabel
+				where {
+					?class rdf:type owl:Class.
+					?class rdfs:label ?classlabel.
+					FILTER (lang(?classlabel)="@LANGUAGE@")
+					FILTER REGEX(str(?class),"^http://dbpedia.org/ontology/")
+				}
+			}
+		''';
+	.
+
+## Simple container
+Up till now, we haven't realy used our local triplestore (except for storing the configuration). Let's start adding stuff to our triplestore. The easiest way is using a simple container:
+
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix container: <http://localhost:8080/container/>.
+	
+	container:simple a elmo:Container;
+	.
+
+That's all! This container is available at `http://localhost:8080/container/simple`. A container is **always** available at the same address as its own URI. You can use the form to insert any turtle statement, or use the upload button to upload any valid turtle or RDF/XML file.
+
+The data you entered will be stored in a named graph with the same URI as the URI of the container. So you could fetch the data again using the query below:
+
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix stage: <http://localhost:8080/stage#>.
+	
+	stage:showContainer a elmo:Representation;
+		elmo:url-pattern "query/container$";
+		elmo:appearance elmo:TableAppearance;
+		elmo:query '''
+			CONSTRUCT {?s?p?o}
+			WHERE {
+				GRAPH <http://localhost:8080/container/simple> {?s?p?o}
+			}
+		'''
+	.
+ 
+
+## Upload container
+When you have a lot of data to enter, it might not be practical that the result is presented in the edit window. So you could create a simple upload container by adding a statement to the container definition:
+
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix container: <http://localhost:8080/container/>.
+	
+	container:simple a elmo:Container;
+		elmo:representation elmo:UploadRepresentation;
+	.
+
+## Excel container
+You can even upload files that don't conform to a Linked Data representation, for example a Excel upload:
+
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix container: <http://localhost:8080/container/>.
+	@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+	
+	container:excel a elmo:Container;
+		elmo:representation elmo:UploadRepresentation;
+		elmo:translator elmo:SimpleExcelTranslator;
+		rdfs:label "Upload (excel)"
+	.
+
+Try to show this data, by changing the query from the previous container.
+
+## Production - convert some data
+The problem with the previous container is that the Excel file doesn't contain any real information about the data. So the LDT "invents" a vocabulary, using the column names. If you want to use the data in the excel file, you might want to convert the data into "real" linked data.
+
+Please download [this excel file](tutorial.xlsx), and upload it using the excel container from the previous example. Please look at the result: it's a list of concepts with definitions.
+
+To convert the data, we can use a production. A production consists of scenes that are executed in a particular order. Every scene contains one SPARUL statement.
+
+	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+	@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+	@prefix updatestage: <http://localhost:8080/update/>.
+	@prefix stage: <http://localhost:8080/stage/>.
+	
+	#Production for root installations
+	updatestage:production a elmo:Production;
+		elmo:contains stage:production_scene1;
+		elmo:contains stage:production_scene2;
+	.
+	stage:production_scene1 a elmo:Scene;
+		elmo:index "1";
+		rdfs:label "Clear graph";
+		elmo:query "clear graph <http://localhost:8080/container/concept>";
+	.
+	stage:production_scene2 a elmo:Scene;
+		elmo:index "2";
+		rdfs:label "Add converted excel data";
+		elmo:query '''
+			prefix container: <http://localhost:8080/container/excel#>
+			insert into <http://localhost:8080/container/concept> {
+				?resource rdf:type skos:Concept.
+				?resource rdfs:label ?concept.
+				?resource skos:definition ?definition.
+			}
+			where {
+				select (iri(concat("http://localhost:8080/id/concept/",?concept)) as ?resource) ?concept ?definition
+				where {
+					graph <http://localhost:8080/container/excel> {
+						?item container:Concept ?concept.
+						?item container:Definition ?definition.
+					}
+				}
+			}
+		'''
+	.
+
+You could create the `http://localhost:8080/container/concept` container to examine the result (and even change it), or create some appearance to show the results.
+
+## Federation
+Federation includes:
+
+- Webpage request
+- Service call (non Linked Data)
+- Virtual sparql endpoint - basic Linked Data
+- Virtual sparql endpoint - combining data
+
+## Basic federation
+You specify how the Linked Data Theatre retrieves the data. One way is to specify a sparql statement. SPARQL includes the option to retrieve data from multiple SPARQL endpoint (federated queries). You can use this capability to access multiple endpoints, for example:
+
+	stage:DBPediaQuery a elmo:Representation;
+		elmo:query '''
+			CONSTRUCT {
+				<http://dbpedia.org/resource/Amersfoort> ?p ?o
+			}
+			WHERE {
+				SERVICE <http://dbpedia.org/sparql> {
+					<http://dbpedia.org/resource/Amersfoort> ?p ?o
+				}
+			}
+		''';
+	.
+	
+A lot of Linked Data is available on the web, but only a few sites have an open SPARQL endpoint. What if the data is available as linked data, but not via a SPARQL endpoint?
+
+The theatre has the ability to perform a [webpage call](Webpage and service call), but what if you want to include data from multiple endpoints? In such a case, you can use the 'virtual sparql endpoint' that is included with the LDT:
+
+	stage:DBPediaQuery a elmo:Representation;
+		elmo:query '''
+			CONSTRUCT {
+				<http://dbpedia.org/resource/Amersfoort> ?p ?o
+			}
+			WHERE {
+				SERVICE <http://localhost:8080/url> {
+					<http://dbpedia.org/resource/Amersfoort> ?p ?o
+				}
+			}
+		''';
+	.
+
+The example above uses the virtual sparql endpoint at `http://localhost:8080/url`. Because the syntax is identical to a normal sparql federated service, you can use the results as if they would have been retrieved from an actual sparql endpoint.
+
+In this case, the virtual endpoint retrieves the information at the page `http://dbpedia.org/resource/Amersfoort` and returns any triple ?s?p?o where ?s = `http://dbpedia.org/resource/Amersfoort`.
+
+In some cases, you want to retrieve *any* information of a page, regardless the original URI. In such a case, use the query below:
+
+	stage:DBPediaQuery a elmo:Representation;
+		elmo:query '''
+			SELECT ?s ?p ?o
+			WHERE {
+				SERVICE <http://localhost:8080/url> {
+					GRAPH <http://dbpedia.org/data/Amersfoort.rdf> {
+						?s ?p ?o
+					}
+				}
+			}
+		''';
+	.
+
+This example retrieves all triples from the page `http://dbpedia.org/data/Amersfoort.rdf`.
+
+The examples above used pages that actually contained linked data. But normal webpages are possible as well, as long as they contain some markup. This is the same way that search engines look at pages!
+
+	stage:SchemaOrgPerson a elmo:Representation;
+		elmo:query '''
+			CONSTRUCT {?s ?p ?o}
+			WHERE {
+				{
+					SELECT * WHERE {
+						SERVICE <http://localhost:8080/url> {
+							GRAPH <http://www.imdb.com/title/tt0306414> {
+								?s ?p ?o
+							}
+						}
+					}
+				}
+			}
+		''';
+	.
+
+## Advanced federation
+Sometimes, you might want to include a result from a web service into your query, but you need to use a web service that doesn't return linked data.
+
+The good news is that you can still use such a web service. The bad news is that you need to do some tinkering.
+
+First lets have a look at the query below:
+
+	select *
+	where {
+		service <http://localhost:8080/url> {
+			graph <http://xml.buienradar.nl> {
+				<http://buienradar.nl/id/weerstation/6260> rdf:value ?temperature
+			}
+		}
+	}
+
+This query resolves some data from the webservice `xml.buienrader.nl`, which gives up to date weather information. We are interested in the temperature from weatherstation 6260.
+
+Unfortunately, the website returns just some plain xml, so we need to do some tinkering.
+
+First, you need to add some information to the file `services.xml`:
+
+	<service applies-to="http://xml.buienradar.nl" accept="application/xml" translator="BuienradarTranslator"/>
+
+- The `applies-to` states the website that you need to configure.
+- THe `accept` states what kind of mime-type is returned from the website. Usefull values are application/xml and application/json.
+- The `translator` refers to an xsl transformation that is used to process the data received from the web service.
+
+Second, you need to write a xsl transformation script and include it in the `/ldt/translators` folder. Some examples are already present, including a `BuienradarTranslator.xsl` script.

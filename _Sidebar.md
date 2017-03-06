@@ -1,5 +1,6 @@
 * [Home](https://github.com/architolk/Linked-Data-Theatre/wiki)
 * [Theatre installation](Theatre installation)
+* [Tutorial](Tutorial)
 * [Using the theatre](Using the theatre)
  * [Static data](Static data)
  * [Sparql query](Sparql query)
