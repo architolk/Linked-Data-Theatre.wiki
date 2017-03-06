@@ -52,7 +52,7 @@ It is possible to change the configuration via the backstage. And you can even i
 		cd tutorial
 		for %%y in (*.ttl) do (
 			echo %%~ny
-			curl.exe -X POST -T %%y http://localhost:8890/sparql-graph-crud?graph-uri=http://localhost:8080/stage
+			..\curl.exe -X POST -T %%y http://localhost:8890/sparql-graph-crud?graph-uri=http://localhost:8080/stage
 		)
 		echo Done
 		pause
