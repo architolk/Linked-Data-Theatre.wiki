@@ -43,21 +43,9 @@ It is possible to change the configuration via the backstage. And you can even i
 1. Create a folder somewhere on your filesystem.
 2. Create a subfolder within this folder with the name `tutorial`, go back to the folder created in step 1.
 3. Put a copy of `curl.exe` in this folder (skip this step if you've already a working version of curl on your system)
-3. Create a new, empty file with the name `empty.ttl`.
-4. Create a script file `upload.bat` with the following instructions:
-
-		@echo off
-		echo Empty graph
-		curl.exe -X PUT -T empty.ttl http://localhost:8890/sparql-graph-crud?graph-uri=http://localhost:8080/stage
-		cd tutorial
-		for %%y in (*.ttl) do (
-			echo %%~ny
-			..\curl.exe -X POST -T %%y http://localhost:8890/sparql-graph-crud?graph-uri=http://localhost:8080/stage
-		)
-		echo Done
-		pause
-
-5. Check if the script works, you should get the result below:
+4. Download the file [empty.ttl](https://github.com/architolk/Linked-Data-Theatre/raw/master/examples/empty.ttl) and place it in the same folder.
+5. Download the file [deploy-examples.bat](https://github.com/architolk/Linked-Data-Theatre/raw/master/examples/deploy-examples.bat) if you have a windows operating system, or [deploy-examples.sh](https://github.com/architolk/Linked-Data-Theatre/raw/master/examples/deploy-examples.sh) if you have a mac or linux operation system.
+6. Execute the script, and check if the script works. You should get the result below:
 
 		Empty graph
 		Done
@@ -85,10 +73,10 @@ Your first try at the Linked Data Theatre would be the infamous *hello world* ap
 		]
 	.
 
-Execute the `upload.bat` script and look at the result at [http://localhost:8080/query/helloWorld](http://localhost:8080/query/helloWorld) You should get something like the screenshot below.
+Execute the `deploy-examples` script and look at the result at [http://localhost:8080/query/helloWorld](http://localhost:8080/query/helloWorld) You should get something like the screenshot below.
 ![hello world](helloWorld.png)
 
-For every example in the tutorial, please use a different filename (except when instructed otherwise) and execute `upload.bat`, after you've created the file, so you can look at the result in a browser. We won't mention this any more, but please do! 
+For every example in the tutorial, please use a different filename (except when instructed otherwise) and execute `deploy-examples`, after you've created the file, so you can look at the result in a browser. We won't mention this any more, but please do! 
 
 ## Visualizing a resource from dbpedia
 Wikipedia pages are available as Linked Data via dbpedia. Let's visualize some data from dbpedia. For example: showing all properties from the city of Amersfoort ([http://dbpedia.org/resource/Amersfoort](http://dbpedia.org/resource/Amersfoort)):
@@ -591,6 +579,9 @@ You specify how the Linked Data Theatre retrieves the data. One way is to specif
 A lot of Linked Data is available on the web, but only a few sites have an open SPARQL endpoint. What if the data is available as linked data, but not via a SPARQL endpoint?
 
 In the previous example we have used `elmo:webpage`, but what if you want to include data from multiple endpoints? In such a case, you can use the 'virtual sparql endpoint' that is included with the LDT. Please change the file above into:
+
+**NB: if you have installed your LDT in a docker container, please change `localhost:8080/url` to `ldt:8080/url`, assuming that your LDT docker container is named `ldt`.**
+
 
 	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
 	@prefix stage: <http://localhost:8080/stage#>.
