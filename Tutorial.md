@@ -152,10 +152,10 @@ Because we want to look into a lot more dbpedia resources, we might want to gene
 			}
 			WHERE {
 				<@SUBJECT@> ?p ?o
-				FILTER (isIri(?o) or lang(?o)="" or lang(?o)="@LANGUAGE@")
+				FILTER (isIri(?o) || lang(?o)="" || lang(?o)="@LANGUAGE@")
 				OPTIONAL {
 					?o rdfs:label ?olabel.
-					FILTER (lang(?olabel) or lang(?olabel)="@LANGUAGE@")
+					FILTER (lang(?olabel) || lang(?olabel)="@LANGUAGE@")
 				}
 			}
 		'''
@@ -191,10 +191,10 @@ Wouldn't it be cool if we could show the Linked Data actually in a graph? And ma
 			}
 			WHERE {
 				<@SUBJECT@> ?p ?o
-				FILTER (isIri(?o) or lang(?o)="" or lang(?o)="@LANGUAGE@")
+				FILTER (isIri(?o) || lang(?o)="" || lang(?o)="@LANGUAGE@")
 				OPTIONAL {
 					?o rdfs:label ?olabel.
-					FILTER (lang(?olabel) or lang(?olabel)="@LANGUAGE@")
+					FILTER (lang(?olabel) || lang(?olabel)="@LANGUAGE@")
 				}
 			}
 		'''
@@ -415,6 +415,9 @@ The search above only works for a certain kind of resource (of type `skos:Concep
 
 ## Simple container
 Up till now, we haven't realy used our local triplestore (except for storing the configuration). Let's start adding stuff to our triplestore. The easiest way is using a simple container:
+
+**NB: The current version of LDT only supports containers in combination with Virtuoso**
+
 
 	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
 	@prefix container: <http://localhost:8080/container/>.
