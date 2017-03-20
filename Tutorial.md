@@ -1,4 +1,5 @@
-#![Linked Data Theatre](ldt-logo.png)
+![Linked Data Theatre](ldt-logo.png)
+
 This tutorial will explain in detail how to use and configure the Linked Data Theatre. We will start with a most basic configuration (the infamous "hello world" application) and go into more detail from their. Please look at the sidebar if you're more into self-discovery or are in need for information about a particular appearance. 
 
 ## Prerequisites
