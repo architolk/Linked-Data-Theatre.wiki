@@ -1,4 +1,4 @@
-#![Linked Data Theatre](wiki/ldt-logo.png)
+![Linked Data Theatre](wiki/ldt-logo.png)
 
 Welcome tot the wiki of the Linked Data Theatre (LDT). The Linked Data Theatre is a platform for the optimal presentation of Linked Data. It features:
 
@@ -56,7 +56,7 @@ Every stage has a backstage. The backstage is used to configure the LDT. It cont
 
 Using the theatre-metaphor, the concepts of site, stage and backstage can easily be explained:
 
-![Site, stage and backstage](stages.png)
+![Site, stage and backstage](wiki/stages.png)
 
 ## Linked Data Theatre configuration
 From the URL entered by the user, the Linked Data Theatre looks for a *representation* that is applicable for that particular URL. Three strategies are available:
