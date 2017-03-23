@@ -514,7 +514,7 @@ To convert the data, we can use a production. A production consists of scenes th
 		'''
 	.
 
-You could create the `http://localhost:8080/container/concept` container to examine the result (and even change it), or create some appearance to show the results.
+Go to [http://localhost:8080/update/production](http://localhost:8080/update/production) to try out this production. You could create the `http://localhost:8080/container/concept` container to examine the result (and even change it), or create some appearance to show the results.
 
 ## Getting Linked Data from a web page
 We have used sparql endpoints to fetch Linked Data. But what if a SPARQL endpoint is not available, but the data is available as Linked Data on a web page.
