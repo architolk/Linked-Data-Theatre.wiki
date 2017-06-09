@@ -1,4 +1,6 @@
 # Linked Data Theatre vocabulary
+The diagram below depicts the core classes of the LDT vocabulary.
+![Model](elmo-model.png)
 ## Classes
 ### Appearance
 The appearance for a particular representation. You should only use the predefined appearances of the Linked Data Theatre:
