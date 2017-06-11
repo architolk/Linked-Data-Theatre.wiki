@@ -1,7 +1,7 @@
 # Linked Data Theatre vocabulary
 The diagram below depicts the core classes of the LDT vocabulary.
 ![Model](elmo-model.png)
-([Show original size](elmo-mode.png))
+([Show original size](https://raw.githubusercontent.com/wiki/architolk/Linked-Data-Theatre/elmo-model.png))
 ## Classes
 ### Appearance
 The appearance for a particular representation. You should only use the predefined appearances of the Linked Data Theatre:
