@@ -7,3 +7,4 @@ The specification for the information-production layer will contain all parts th
 
 The diagram below depicts the new model for the core classes of the LDT vocabulary. The 2.0 vocabulary contains one new class: the `elmo:InformationProduct`. This class will receive some of the properties that are now present in the `elmo:Part` and `elmo:Representation` classes. A new property `elmo:product` is added to define a link between an `elmo:Part` and an `elmo:InformationProduct`.
 ![Model](elmo2-model.png)
+([Show original size](https://raw.githubusercontent.com/wiki/architolk/Linked-Data-Theatre/elmo2-model.png))
