@@ -4,6 +4,7 @@
 * [Using the theatre](Using-the-theatre)
 	* [Static data](Static-data)
 	* [Sparql query](Sparql-query)
+	* [Theatre API](Theatre-API)
 	* [Webpage and service call](Webpage-and-service-call)
 	* [Federated query](Federated-query)
 	* [Federated query - advanced](Federated-query---advanced)
