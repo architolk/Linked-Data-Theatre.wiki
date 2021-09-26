@@ -37,42 +37,42 @@ The first example just places a pointer on a OpenStreet map. In this case, the `
 
 
 
-The second example shows the area of Amersfoort in the color red, using the Dutch Topographical map.
+The second example shows the city of Amersfoort in the color red, using the Dutch Topographical map.
 
-	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
-	@prefix xhtml: <http://www.w3.org/1999/xhtml/vocab#>.
-	@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
-	@prefix stage: <http://localhost:8080/stage#>. 
-	stage:GeoAppearance a elmo:Representation;
-		elmo:appearance elmo:GeoAppearance;
-
-		elmo:fragment [
-			elmo:applies-to "gemeente";
-			xhtml:stylesheet '''
-				fill: red;
-				fill-opacity: .3;
-				stroke: #666;
-			''';
-		];
-		elmo:query '''
-			prefix geosparql: <http://www.opengis.net/ont/geosparql#>
-			prefix brt: <http://brt.basisregistraties.overheid.nl/def/top10nl#>
-			prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
-			construct {
-				?municipal geo:geometry ?wkt.
-				?municipal rdfs:label ?label.
-				?municipal elmo:style brt:Gemeente.
-				brt:Gemeente elmo:name "gemeente".
-			}
-			WHERE {
-				select *
-				where {
-					?municipal a brt:Gemeente.
-					?municipal rdfs:label ?label.
-					?municipal geosparql:hasGeometry ?geo.
-					?geo geosparql:asWKT ?wkt.
-				}
-				limit 1
-			}
+@prefix elmo: <http://bp4mc2.org/elmo/def#>.
+@prefix xhtml: <http://www.w3.org/1999/xhtml/vocab#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix stage: <http://localhost:8080/stage#>. 
+stage:GeoAppearance3 a elmo:Representation;
+	elmo:url-pattern "query/geo3$";
+	elmo:appearance elmo:GeoAppearance;
+	elmo:fragment [
+		elmo:applies-to "city";
+		xhtml:stylesheet '''
+			fill: red;
+			fill-opacity: .3;
+			stroke: #666;
 		''';
-	.
+	];
+	elmo:query '''
+		prefix geosparql: <http://www.opengis.net/ont/geosparql#>
+		prefix brt: <http://brt.basisregistraties.overheid.nl/def/top10nl#>
+		prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
+		prefix elmo: <http://bp4mc2.org/elmo/def#>
+		construct {
+	        ?owis rdf:type elmo:GeoLocator.
+			?city geo:geometry ?wkt.
+			?city rdfs:label ?cityname.
+		}
+		WHERE {
+			select *
+			where {
+				?city rdfs:label ?cityname.
+				?city geosparql:hasGeometry ?geo.
+				?geo geosparql:asWKT ?wkt.
+				FILTER (?city = <http://bag.basisregistraties.overheid.nl/bag/id/woonplaats/1664>)
+			}
+			limit 1
+		}
+	''';
+.
