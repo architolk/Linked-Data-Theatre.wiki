@@ -35,23 +35,9 @@ The first example just places a pointer on a OpenStreet map. In this case, the `
 		''';
 	.
 
-NB: The current version of the LDT (1.12.0) contains a bug, so the example above won't work. Instead, you should use a `geo:geometry`, as is used in the example above (which results in exactly the same represention, but does work).
-
-	stage:GeoAppearancePointer a elmo:Part;
-		elmo:appearance elmo:GeoAppearance;
-		elmo:query '''
-			prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>
-			construct {
-				<urn:pointer> rdf:type elmo:GeoLocator.
-				<urn:pointer> geo:geometry "POINT((5.38 52.155))".
-				<urn:pointer> rdfs:label "Here!".
-			}
-			WHERE {}
-		''';
-	.
 
 
-The third example shows the area of Amersfoort in the color red, using the Dutch Topographical map.
+The second example shows the area of Amersfoort in the color red, using the Dutch Topographical map.
 
 	@prefix elmo: <http://bp4mc2.org/elmo/def#>.
 	@prefix xhtml: <http://www.w3.org/1999/xhtml/vocab#>.
@@ -59,10 +45,7 @@ The third example shows the area of Amersfoort in the color red, using the Dutch
 	@prefix stage: <http://localhost:8080/stage#>. 
 	stage:GeoAppearance a elmo:Representation;
 		elmo:appearance elmo:GeoAppearance;
-		elmo:fragment [
-			elmo:applies-to elmo:Appearance;
-			elmo:backmap "brt";
-		];
+
 		elmo:fragment [
 			elmo:applies-to "gemeente";
 			xhtml:stylesheet '''
